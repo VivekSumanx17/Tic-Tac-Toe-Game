@@ -14,12 +14,22 @@ document.getElementById("aiBtn").onclick = () => {
   startAIPlayer();
 };
 
+let currentP5Instance = null; 
+
 function startTwoPlayer() {
+    
+  if (currentP5Instance) {
+    currentP5Instance.remove();
+    currentP5Instance = null;
+  }
+
   gameContainer.innerHTML = "";
   document.getElementById("result").innerText = "";
   document.getElementById("controls").style.display = "none";
-  document.getElementById("tittle").innerText = "Two players"
-  new p5((p) => {
+  document.getElementById("tittle").innerText = "Two players";
+
+  currentP5Instance = new p5((p) => {
+
     let gridColor = p.color(50, 50, 50, 150);
     let xColor = p.color(255, 50, 50);
     let oColor = p.color(76, 175, 80);
@@ -44,6 +54,7 @@ function startTwoPlayer() {
           available.push([i, j])
         }
       }
+      console.log(available);
     }
 
     p.nextTurn = function (spot) {
@@ -107,11 +118,13 @@ function startTwoPlayer() {
     }
 
     p.mousePressed = function () {
+      if (result != null) return;
 
       if (available.length > 0) {
         let clickX = p.mouseX;
         let clickY = p.mouseY;
         let idx = p.checkIndex(clickX, clickY);
+        console.log(idx);
         if (p.checkSublist(idx)) {
           p.nextTurn(idx);
         }
